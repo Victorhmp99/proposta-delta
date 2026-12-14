@@ -263,6 +263,10 @@ export const defaultContent = {
 
   automacoes: {
     eyebrow: "Automação de Processos",
+    title: "Automação Delta",
+    revealLabel: "Ver planos de automação",
+    examplesLabel: "O que dá para automatizar",
+    featuredBadge: "Recomendado",
     heading: "O que se repete na sua empresa pode rodar sozinho.",
     intro:
       "Para quem quer automatizar, com ou sem um plano acima. Tudo feito à distância: diagnóstico, montagem, teste e acompanhamento.",

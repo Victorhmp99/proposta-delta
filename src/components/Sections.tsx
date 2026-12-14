@@ -792,59 +792,111 @@ export function Plans() {
   );
 }
 
-/* ---------- 11b. AUTOMAÇÕES ---------- */
+/* ---------- 11b. AUTOMAÇÕES (planos abrem no clique, como a Estrutura Delta) ---------- */
+const autoMeta = [
+  { Material: () => <DeltaPrism size={50} />, accent: "text-signal", card: "border-white/10 bg-ink" },
+  {
+    Material: () => <GoldBar size={56} />,
+    accent: "text-gradient-sun",
+    card: "border-sun/70 bg-gradient-to-b from-sun/25 via-sun/5 to-ink shadow-[0_0_60px_-12px_rgba(255,213,31,0.45)]",
+    featured: true,
+  },
+  {
+    Material: () => <DiamondGem size={52} />,
+    accent: "text-signal",
+    card: "border-glow border-signal/40 bg-gradient-to-b from-signal/20 via-electric/5 to-ink",
+  },
+];
+
 export function Automacoes() {
   const { content } = useContent();
   const c = content.automacoes;
+  const [revealed, setRevealed] = useState(false);
+
   return (
-    <Section id="automacoes" tone="navy" wide>
-      <Reveal className="text-center">
+    <Section id="automacoes" tone="deep" panel wide>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-30 mask-radial" />
+      <Reveal className="flex flex-col items-center gap-5 py-4 text-center">
         <Eyebrow>{c.eyebrow}</Eyebrow>
-        <h2 className="mx-auto max-w-2xl text-3xl text-mist sm:text-5xl">{c.heading}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-mist/70">{c.intro}</p>
+        <span className="text-gradient-delta font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl">
+          {c.title}
+        </span>
+        <h2 className="max-w-xl text-xl font-medium leading-snug text-mist/80 sm:text-2xl">{c.heading}</h2>
+        <p className="max-w-md text-sm text-mist/50">{c.intro}</p>
+        <button
+          type="button"
+          onClick={() => setRevealed((v) => !v)}
+          className="mt-2 rounded-full bg-gradient-to-r from-electric to-signal px-8 py-4 text-sm font-bold tracking-wide text-navy shadow-[0_0_40px_-8px_rgba(18,216,242,0.7)] transition hover:brightness-110"
+        >
+          {revealed ? "Ocultar" : c.revealLabel}
+        </button>
       </Reveal>
 
-      <RevealStagger className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {c.examples.map((e) => (
-          <motion.div key={e} variants={staggerItem} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <Workflow className="mt-0.5 h-5 w-5 flex-shrink-0 text-signal" />
-            <span className="text-sm text-mist/85">{e}</span>
-          </motion.div>
-        ))}
-      </RevealStagger>
-
-      <RevealStagger className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
-        {c.items.map((p) => (
-          <motion.div key={p.name} variants={staggerItem} className="flex">
-            <div className="flex w-full flex-col rounded-2xl border border-signal/30 bg-ink p-6">
-              <p className="font-display text-xl font-extrabold text-mist">{p.name}</p>
-              <p className="mb-4 text-xs text-mist/55">{p.description}</p>
-              <p className="text-xs uppercase tracking-wide text-mist/40">A partir de</p>
-              <p className="font-display text-2xl font-bold text-signal">{p.price}</p>
-              <p className="mb-5 text-xs text-mist/55">{p.setup}</p>
-              <ul className="flex-1 space-y-2 text-sm text-mist/80">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-signal" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Vi a proposta e tenho interesse na automação ${p.name}.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-6 py-3 font-semibold text-signal transition-colors hover:bg-signal/20"
-              >
-                {c.buttonLabel}
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+      <AnimatePresence>
+        {revealed && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-3">
+              {c.items.map((p, i) => {
+                const meta = autoMeta[i] ?? autoMeta[0];
+                return (
+                  <div
+                    key={p.name}
+                    className={`glass-3d relative flex flex-col rounded-2xl border p-6 ${meta.card} ${meta.featured ? "lg:-mt-4" : ""}`}
+                  >
+                    {meta.featured && (
+                      <span className="absolute -top-3 right-4 rounded-full bg-sun px-3 py-1 font-display text-[10px] font-bold uppercase tracking-wide text-navy">
+                        {c.featuredBadge}
+                      </span>
+                    )}
+                    <div className="mb-5 w-fit">
+                      <meta.Material />
+                    </div>
+                    <p className="mb-1 font-display text-xl font-extrabold leading-tight text-mist">{p.name}</p>
+                    <p className="mb-4 text-xs leading-snug text-mist/55">{p.description}</p>
+                    <p className="text-[11px] uppercase tracking-wide text-mist/40">A partir de</p>
+                    <p className={`font-display text-3xl font-bold ${meta.accent}`}>{p.price}</p>
+                    <p className="mb-5 mt-1 text-sm text-mist/60">{p.setup}</p>
+                    <ul className="flex-1 space-y-2 border-t border-white/10 pt-4 text-sm text-mist/80">
+                      {p.features.map((f) => (
+                        <li key={f} className="flex gap-2">
+                          <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-shrink-0 ${meta.featured ? "text-sun" : "text-signal"}`} />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Vi a proposta e tenho interesse na automação ${p.name}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-6 py-3 font-semibold text-signal transition-colors hover:bg-signal/20"
+                    >
+                      {c.buttonLabel}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                );
+              })}
             </div>
-          </motion.div>
-        ))}
-      </RevealStagger>
 
-      <p className="mt-8 text-center text-xs text-mist/45">{c.note}</p>
+            <p className="mb-5 mt-14 text-center text-[11px] uppercase tracking-widest text-mist/40">{c.examplesLabel}</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {c.examples.map((e) => (
+                <div key={e} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                  <Workflow className="mt-0.5 h-5 w-5 flex-shrink-0 text-signal" />
+                  <span className="text-sm text-mist/85">{e}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-8 text-center text-xs text-mist/45">{c.note}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Section>
   );
 }
