@@ -812,6 +812,8 @@ export function Automacoes() {
   const { content } = useContent();
   const c = content.automacoes;
   const [revealed, setRevealed] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  const fid = content.plans;
 
   return (
     <Section id="automacoes" tone="deep" panel wide>
@@ -869,18 +871,64 @@ export function Automacoes() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Vi a proposta e tenho interesse na automação ${p.name}.`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-6 py-3 font-semibold text-signal transition-colors hover:bg-signal/20"
-                    >
-                      {c.buttonLabel}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                    <div className="mt-6 border-t border-white/10 pt-4">
+                      <p className="mb-2 text-[11px] uppercase tracking-wide text-mist/40">{fid.fidelityLabel}</p>
+                      {unlocked ? (
+                        <div className="space-y-1.5 text-sm">
+                          <div className="flex justify-between text-mist/70">
+                            <span>3 meses</span>
+                            <span className="text-mist">{brl(p.monthly3)}/mês</span>
+                          </div>
+                          <div className="flex justify-between text-mist/70">
+                            <span>6 meses</span>
+                            <span className="text-mist">{brl(p.monthly6)}/mês</span>
+                          </div>
+                          <div className="flex justify-between font-semibold">
+                            <span className="text-mist/70">12 meses</span>
+                            <span className="text-gradient-delta">{brl(p.monthly12)}/mês</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex select-none flex-col gap-1 text-sm text-mist/35">
+                          <span className="whitespace-nowrap">3 meses · R$ ••••/mês</span>
+                          <span className="whitespace-nowrap">12 meses · R$ ••••/mês</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setUnlocked((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-6 py-3 font-semibold text-signal transition-colors hover:bg-signal/20"
+              >
+                {unlocked ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+                {unlocked ? fid.lockLabel : fid.unlockLabel}
+              </button>
+            </div>
+
+            <p className="mb-6 mt-16 text-center text-[11px] uppercase tracking-widest text-mist/40">{c.trainingLabel}</p>
+            <div className="grid items-stretch gap-5 lg:grid-cols-3">
+              {c.training.map((t) => (
+                <div key={t.name} className="glass-3d flex flex-col rounded-2xl border border-white/10 bg-ink p-6">
+                  <p className="mb-1 font-display text-xl font-extrabold leading-tight text-mist">{t.name}</p>
+                  <p className="mb-4 text-xs leading-snug text-mist/55">{t.description}</p>
+                  <p className="text-[11px] uppercase tracking-wide text-mist/40">{t.unit}</p>
+                  <p className="mb-5 font-display text-3xl font-bold text-signal">{t.price}</p>
+                  <ul className="flex-1 space-y-2 border-t border-white/10 pt-4 text-sm text-mist/80">
+                    {t.features.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-signal" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <p className="mb-5 mt-14 text-center text-[11px] uppercase tracking-widest text-mist/40">{c.examplesLabel}</p>
