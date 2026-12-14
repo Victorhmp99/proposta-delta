@@ -912,7 +912,7 @@ export function Automacoes() {
             </div>
 
             <p className="mb-6 mt-16 text-center text-[11px] uppercase tracking-widest text-mist/40">{c.trainingLabel}</p>
-            <div className="grid items-stretch gap-5 lg:grid-cols-3">
+            <div className="mx-auto grid max-w-3xl items-stretch gap-5 sm:grid-cols-2">
               {c.training.map((t) => (
                 <div key={t.name} className="glass-3d flex flex-col rounded-2xl border border-white/10 bg-ink p-6">
                   <p className="mb-1 font-display text-xl font-extrabold leading-tight text-mist">{t.name}</p>

@@ -328,13 +328,6 @@ export const defaultContent = {
         unit: "pagamento único",
         features: ["Claude e Claude Code na prática", "Skills prontas: proposta, resposta, relatório", "Aulas passo a passo"],
       },
-      {
-        name: "COM A DELTA",
-        description: "Treinamento acompanhado, online, na sua empresa.",
-        price: "R$ 2.000",
-        unit: "a partir de",
-        features: ["Skills feitas para a sua rotina", "Conectores ligados ao que você usa", "Treino com você e com a sua equipe"],
-      },
     ],
     note: "Ferramentas e uso de IA são pagos pelo cliente direto às plataformas.",
   },
