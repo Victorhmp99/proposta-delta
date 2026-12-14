@@ -792,6 +792,63 @@ export function Plans() {
   );
 }
 
+/* ---------- 11b. AUTOMAÇÕES ---------- */
+export function Automacoes() {
+  const { content } = useContent();
+  const c = content.automacoes;
+  return (
+    <Section id="automacoes" tone="navy" wide>
+      <Reveal className="text-center">
+        <Eyebrow>{c.eyebrow}</Eyebrow>
+        <h2 className="mx-auto max-w-2xl text-3xl text-mist sm:text-5xl">{c.heading}</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-mist/70">{c.intro}</p>
+      </Reveal>
+
+      <RevealStagger className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {c.examples.map((e) => (
+          <motion.div key={e} variants={staggerItem} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <Workflow className="mt-0.5 h-5 w-5 flex-shrink-0 text-signal" />
+            <span className="text-sm text-mist/85">{e}</span>
+          </motion.div>
+        ))}
+      </RevealStagger>
+
+      <RevealStagger className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
+        {c.items.map((p) => (
+          <motion.div key={p.name} variants={staggerItem} className="flex">
+            <div className="flex w-full flex-col rounded-2xl border border-signal/30 bg-ink p-6">
+              <p className="font-display text-xl font-extrabold text-mist">{p.name}</p>
+              <p className="mb-4 text-xs text-mist/55">{p.description}</p>
+              <p className="text-xs uppercase tracking-wide text-mist/40">A partir de</p>
+              <p className="font-display text-2xl font-bold text-signal">{p.price}</p>
+              <p className="mb-5 text-xs text-mist/55">{p.setup}</p>
+              <ul className="flex-1 space-y-2 text-sm text-mist/80">
+                {p.features.map((f) => (
+                  <li key={f} className="flex gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-signal" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Vi a proposta e tenho interesse na automação ${p.name}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-6 py-3 font-semibold text-signal transition-colors hover:bg-signal/20"
+              >
+                {c.buttonLabel}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+        ))}
+      </RevealStagger>
+
+      <p className="mt-8 text-center text-xs text-mist/45">{c.note}</p>
+    </Section>
+  );
+}
+
 /* ---------- 12. ESTRUTURA DELTA ---------- */
 export function Estrutura() {
   const { content } = useContent();

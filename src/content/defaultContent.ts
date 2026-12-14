@@ -131,7 +131,7 @@ export const defaultContent = {
       },
       {
         title: "CRC: Central de Relacionamento",
-        text: "Profissional dedicado a atender, qualificar e agendar os contatos direto na sua agenda.",
+        text: "Agente de IA que atende, qualifica e agenda os contatos direto na sua agenda, 24 horas.",
       },
       {
         title: "Playbook de Atendimento Delta",
@@ -174,20 +174,22 @@ export const defaultContent = {
     line1: "Ela não foi treinada para vender serviço de alto valor.",
     line2: "Não tem roteiro nem urgência comercial.",
     line3: "Não qualifica: ocupa a agenda com quem não vai fechar.",
-    kicker: "O CRC da Delta foi criado para resolver exatamente isso.",
+    kicker: "O CRC da Delta, um agente de IA, foi criado para resolver exatamente isso.",
   },
 
   crc: {
     eyebrow: "O CRC",
-    headingPlain: "O CRC é o profissional que cuida dos seus contatos.",
+    headingPlain: "O CRC é o agente de IA que cuida dos seus contatos.",
     headingGold: "Para que você cuide dos seus clientes.",
     intro:
       "Enquanto você foca na operação, o CRC garante que nenhum contato fique sem resposta, sem qualificação e sem próximo passo.",
     bullets: [
-      "Treinado no playbook comercial da Delta",
+      "Treinado no playbook e no jeito da sua empresa",
       "Qualifica o contato antes de ocupar sua agenda",
       "Agenda direto no seu sistema",
-      "Roteiros validados para WhatsApp e telefone",
+      "Responde no WhatsApp e no Direct, a qualquer hora",
+      "Tira dúvidas, envia o link e faz o follow-up",
+      "Chama a sua equipe quando precisa de uma pessoa",
       "Tudo registrado no CRM, com indicador por etapa",
       "Sem interromper a sua operação",
     ],
@@ -251,12 +253,55 @@ export const defaultContent = {
         name: "DIAMOND DOMINÂNCIA",
         description: "Para quem quer ser referência na região, sem deixar nenhum contato escapar.",
         price: "R$ 5.500/mês",
-        features: ["Tudo do Gold Presença", "CRC (atendimento e conversão de contatos)"],
+        features: ["Tudo do Gold Presença", "CRC com agente de IA (atendimento e conversão de contatos)"],
         monthly3: "4400",
         monthly6: "4125",
         monthly12: "3850",
       },
     ],
+  },
+
+  automacoes: {
+    eyebrow: "Automação de Processos",
+    heading: "O que se repete na sua empresa pode rodar sozinho.",
+    intro:
+      "Para quem quer automatizar, com ou sem um plano acima. Tudo feito à distância: diagnóstico, montagem, teste e acompanhamento.",
+    examples: [
+      "Atendimento 24h no WhatsApp e no Direct",
+      "Follow-up de quem perguntou e sumiu",
+      "Confirmação de horário para reduzir faltas",
+      "Cobrança e lembrete de vencimento",
+      "Reativação de cliente antigo",
+      "Balanço semanal de vendas e gastos",
+      "Aviso de estoque e catálogo no atendimento",
+      "Edição e agendamento de conteúdo",
+    ],
+    items: [
+      {
+        name: "ATENDE",
+        description: "Um canal respondendo sozinho.",
+        features: ["WhatsApp ou Direct", "Tira dúvidas e envia o link", "Passa para sua equipe quando precisa"],
+        setup: "Implantação a partir de R$ 1.500",
+        price: "R$ 700/mês",
+      },
+      {
+        name: "OPERA",
+        description: "Atendimento ligado ao seu comercial.",
+        features: ["Tudo do Atende", "CRM preenchido sozinho", "Follow-up e recuperação", "Balanço semanal"],
+        setup: "Implantação a partir de R$ 4.000",
+        price: "R$ 1.500/mês",
+      },
+      {
+        name: "SOB MEDIDA",
+        description: "Vários processos da sua operação.",
+        features: ["Diagnóstico da rotina", "Cobrança, estoque, documentos e conteúdo", "Integrações com o que você já usa"],
+        setup: "Implantação a partir de R$ 10.000",
+        price: "R$ 2.500/mês",
+      },
+    ],
+    buttonLabel: "Tenho interesse",
+    whatsapp: "5561996754491",
+    note: "Ferramentas e uso de IA são pagos pelo cliente direto às plataformas.",
   },
 
   estrutura: {
@@ -408,7 +453,7 @@ export const defaultContent = {
         clientPrice: "R$ 399/mês",
         repasse: "R$ 120/mês",
         margin: "R$ 279/mês por cliente",
-        features: ["Tudo do Standard", "SDR WhatsApp (CRC)", "Prioridade de suporte"],
+        features: ["Tudo do Standard", "Agente de IA no WhatsApp (CRC)", "Prioridade de suporte"],
         featured: true,
       },
     ],

@@ -10,6 +10,7 @@ import {
   CRC,
   Cases,
   Plans,
+  Automacoes,
   Estrutura,
   CrmResale,
   Onboarding,
@@ -33,6 +34,7 @@ export default function Home() {
       <CRC />
       <Cases />
       <Plans />
+      <Automacoes />
       <Estrutura />
       <CrmResale />
       <Onboarding />
